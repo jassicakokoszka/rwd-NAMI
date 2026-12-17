@@ -3,104 +3,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Krótki opis Twojej strony internetowej">
-    <title>Moja Strona na GitHubie</title>
-    
-    <!-- Podstawowe style CSS (możesz je później przenieść do osobnego pliku style.css) -->
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f9f9f9;
-        }
-        header {
-            background: #24292e; /* Kolor inspirowany GitHubem */
-            color: #ffffff;
-            padding: 1.5rem 0;
-            text-align: center;
-        }
-        nav {
-            margin-top: 10px;
-        }
-        nav a {
-            color: #ffffff;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-        }
-        nav a:hover {
-            text-decoration: underline;
-        }
-        main {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 0 20px;
-            background: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        section {
-            padding: 2rem 0;
-            border-bottom: 1px solid #eee;
-        }
-        section:last-child {
-            border-bottom: none;
-        }
-        h1, h2 {
-            margin-bottom: 1rem;
-        }
-        footer {
-            text-align: center;
-            padding: 1.5rem 0;
-            color: #666;
-            font-size: 0.9rem;
-        }
-    </style>
+    <title>NAMI | Biżuteria inspirowana morzem</title>
+    <!-- Eleganckie, minimalistyczne czcionki z Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- Nagłówek i nawigacja -->
-    <header>
-        <h1>Nazwa Twojej Strony</h1>
-        <nav>
-            <a href="#o-mnie">O mnie</a>
-            <a href="#projekty">Projekty</a>
-            <a href="#kontakt">Kontakt</a>
-        </nav>
+    <header class="site-header">
+        <div class="container header-inner">
+            <!-- Przycisk otwierający wysuwane menu -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Otwórz menu kategorii" aria-expanded="false">
+                <span class="hamburger-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span class="menu-label">Sklep</span>
+            </button>
+
+            <a href="#" class="logo">NAMI</a>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#kolekcja">Kolekcja</a></li>
+                    <li><a href="#o-nas">O marce</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#koszyk" class="cart-link">Koszyk (0)</a>
+            </div>
+        </div>
     </header>
 
-    <!-- Główna zawartość strony -->
-    <main>
-        <section id="o-mnie">
-            <h2>O mnie</h2>
-            <p>Cześć! To jest moja pierwsza strona hostowana za darmo na GitHub Pages. Tutaj możesz napisać kilka zdań o sobie lub o tematyce witryny.</p>
-        </section>
+    <!-- Przyciemnienie tła przy otwartym menu -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
 
-        <section id="projekty">
-            <h2>Projekty</h2>
-            <p>Lista rzeczy, nad którymi pracuję:</p>
-            <ul>
-                <li>Projekt 1 – krótki opis</li>
-                <li>Projekt 2 – krótki opis</li>
+    <!-- Wysuwane menu boczne z kategoriami -->
+    <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+        <div class="drawer-header">
+            <span class="logo">NAMI</span>
+            <button class="drawer-close" id="drawerClose" aria-label="Zamknij menu">&times;</button>
+        </div>
+
+        <nav class="drawer-nav">
+            <p class="drawer-subtitle">Kategorie</p>
+            <ul class="category-list">
+                <li><a href="#naszyjniki">Naszyjniki</a></li>
+                <li><a href="#broszki">Broszki</a></li>
+                <li><a href="#apaszki">Apaszki</a></li>
+                <li><a href="#pierscionki">Pierścionki</a></li>
+                <li><a href="#bransoletki">Bransoletki</a></li>
             </ul>
-        </section>
 
-        <section id="kontakt">
-            <h2>Kontakt</h2>
-            <p>Możesz się ze mną skontaktować pod adresem: <a href="mailto:twoj@email.pl">twoj@email.pl</a></p>
-        </section>
-    </main>
+            <hr class="drawer-divider">
+
+            <ul class="drawer-secondary-links">
+                <li><a href="#kolekcja">Wszystkie produkty</a></li>
+                <li><a href="#o-nas">O marce</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Sekcja Hero (Główny baner) -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Cisza morza zaklęta w złocie i perłach</h1>
+            <p>Ręcznie tworzona biżuteria ze srebra próby 925 złoconego 18-karatowym złotem. Na co dzień i na wyjątkowe chwile.</p>
+            <a href="#kolekcja" class="btn btn-primary">Odkryj kolekcję</a>
+        </div>
+    </section>
+
+    <!-- Sekcja Bestsellery / Kolekcja -->
+    <section id="kolekcja" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Wybrane dla Ciebie</h2>
+            <div class="product-grid">
+                
+                <!-- Produkt 1 -->
+                <article class="product-card" id="naszyjniki">
+                    <div class="product-image">
+                        <div class="img-placeholder">Zdjęcie: Naszyjnik Perła</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Naszyjnik z perłą słodkowodną</h3>
+                        <p class="product-meta">Srebro 925 / Złocenie 18k</p>
+                        <p class="price">289 zł</p>
+                        <button class="btn btn-secondary">Dodaj do koszyka</button>
+                    </div>
+                </article>
+
+                <!-- Produkt 2 -->
+                <article class="product-card" id="broszki">
+                    <div class="product-image">
+                        <div class="img-placeholder">Zdjęcie: Kolczyki Muszle</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Kolczyki muszle</h3>
+                        <p class="product-meta">Srebro 925 / Złocenie 18k</p>
+                        <p class="price">199 zł</p>
+                        <button class="btn btn-secondary">Dodaj do koszyka</button>
+                    </div>
+                </article>
+
+                <!-- Produkt 3 -->
+                <article class="product-card" id="pierscionki">
+                    <div class="product-image">
+                        <div class="img-placeholder">Zdjęcie: Pierścionek Kamień</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pierścionek z akwamarynem</h3>
+                        <p class="product-meta">Kamień naturalny / Srebro 925</p>
+                        <p class="price">249 zł</p>
+                        <button class="btn btn-secondary">Dodaj do koszyka</button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja O marce -->
+    <section id="o-nas" class="about-section">
+        <div class="container about-inner">
+            <div class="about-text">
+                <h2 class="section-title">Naturalna estetyka. Polskie rzemiosło.</h2>
+                <p>W NAMI wierzymy, że biżuteria powinna być tak naturalna jak dotyk morskiej bryzy. Każdy naszyjnik, pierścionek czy para kolczyków powstaje ręcznie w naszej pracowni z myślą o kobietach ceniących minimalizm, jakość i ponadczasowe formy.</p>
+                <a href="#kontakt" class="btn-text">Poznaj naszą historię &rarr;</a>
+            </div>
+        </div>
+    </section>
 
     <!-- Stopka -->
-    <footer>
-        <p>&copy; 2026 Twoje Imię / Nazwa. Hostowane na GitHub Pages.</p>
+    <footer id="kontakt" class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="logo">NAMI</span>
+                <p>Biżuteria inspirowana morzem.</p>
+            </div>
+            <div class="footer-links">
+                <p>Kontakt: kontakt@nami-bizuteria.pl</p>
+                <p>&copy; 2026 NAMI. Wszelkie prawa zastrzeżone.</p>
+            </div>
+        </div>
     </footer>
 
+    <!-- Widget dostępności (prawy dolny róg) -->
+    <div class="a11y-widget" id="a11yWidget">
+        <button class="a11y-toggle" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel">
+            Dostępność
+        </button>
+
+        <div class="a11y-panel" id="a11yPanel" role="region" aria-label="Filtry dostępności" hidden>
+            <p class="a11y-title">Filtry dostępności</p>
+
+            <button class="a11y-option" id="btnHighContrast" aria-pressed="false">
+                <span>Wysoki kontrast</span>
+                <span class="a11y-state">Wył.</span>
+            </button>
+
+            <button class="a11y-option" id="btnGrayscale" aria-pressed="false">
+                <span>Czarno-białe</span>
+                <span class="a11y-state">Wył.</span>
+            </button>
+
+            <button class="a11y-option" id="btnDarkMode" aria-pressed="false">
+                <span>Tryb nocny</span>
+                <span class="a11y-state">Wył.</span>
+            </button>
+
+            <button class="a11y-reset" id="btnA11yReset">Resetuj filtry</button>
+        </div>
+    </div>
+
+    <!-- Skrypty: menu boczne + filtry dostępności -->
+    <script>
+        /* --- OBSŁUGA WYSUWANEGO MENU --- */
+        const menuToggle = document.getElementById('menuToggle');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const drawerClose = document.getElementById('drawerClose');
+        const drawerLinks = sideDrawer.querySelectorAll('a');
+
+        function openMenu() {
+            sideDrawer.classList.add('is-open');
+            drawerOverlay.classList.add('is-open');
+            menuToggle.setAttribute('aria-expanded', 'true');
+            sideDrawer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            sideDrawer.classList.remove('is-open');
+            drawerOverlay.classList.remove('is-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            sideDrawer.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', openMenu);
+        drawerClose.addEventListener('click', closeMenu);
+        drawerOverlay.addEventListener('click', closeMenu);
+        drawerLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        /* --- OBSŁUGA FILTRÓW DOSTĘPNOŚCI --- */
+        const a11yToggle = document.getElementById('a11yToggle');
+        const a11yPanel = document.getElementById('a11yPanel');
+        const btnHighContrast = document.getElementById('btnHighContrast');
+        const btnGrayscale = document.getElementById('btnGrayscale');
+        const btnDarkMode = document.getElementById('btnDarkMode');
+        const btnA11yReset = document.getElementById('btnA11yReset');
+
+        const root = document.documentElement;
+        const STORAGE_KEY = 'nami_a11y_settings';
+
+        const filters = {
+            'high-contrast': btnHighContrast,
+            'grayscale': btnGrayscale,
+            'dark-mode': btnDarkMode
+        };
+
+        function applyState(state) {
+            Object.entries(filters).forEach(([className, button]) => {
+                const isActive = Boolean(state[className]);
+                root.classList.toggle(`a11y-${className}`, isActive);
+                button.setAttribute('aria-pressed', String(isActive));
+                button.querySelector('.a11y-state').textContent = isActive ? 'Wł.' : 'Wył.';
+            });
+        }
+
+        function getSavedState() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+            } catch {
+                return {};
+            }
+        }
+
+        function saveState(state) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch {}
+        }
+
+        // Inicjalizacja z localStorage
+        let currentState = getSavedState();
+        applyState(currentState);
+
+        // Otwieranie / zamykanie panelu dostępności
+        a11yToggle.addEventListener('click', () => {
+            const isExpanded = a11yToggle.getAttribute('aria-expanded') === 'true';
+            a11yToggle.setAttribute('aria-expanded', String(!isExpanded));
+            a11yPanel.hidden = isExpanded;
+        });
+
+        // Przełączanie poszczególnych filtrów
+        Object.entries(filters).forEach(([className, button]) => {
+            button.addEventListener('click', () => {
+                currentState[className] = !currentState[className];
+                // Tryb nocny i wysoki kontrast wykluczają się wzajemnie dla czytelności
+                if (className === 'dark-mode' && currentState['dark-mode']) {
+                    currentState['high-contrast'] = false;
+                } else if (className === 'high-contrast' && currentState['high-contrast']) {
+                    currentState['dark-mode'] = false;
+                }
+                applyState(currentState);
+                saveState(currentState);
+            });
+        });
+
+        // Reset wszystkich filtrów
+        btnA11yReset.addEventListener('click', () => {
+            currentState = {};
+            applyState(currentState);
+            saveState(currentState);
+        });
+
+        // Zamykanie menu i panelu klawiszem Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (sideDrawer.classList.contains('is-open')) closeMenu();
+                if (!a11yPanel.hidden) {
+                    a11yPanel.hidden = true;
+                    a11yToggle.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+    </script>
 </body>
 </html>
