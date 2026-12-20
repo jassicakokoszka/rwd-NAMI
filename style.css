@@ -15,13 +15,13 @@
    
     --font-heading: 'Krona One', sans-serif;
     --font-body: 'Signika Negative', sans-serif;
-}
+
     
     --header-height: 72px;       /* Stała wysokość nagłówka */
     --container-max: 1200px;
     --transition: all 0.3s ease;
 }
-}
+
 /* --- TRYB NOCNY (ciemniejsze tła, jaśniejsze litery) --- */
 html.a11y-dark-mode {
     --color-sand: #0d1922;       /* Głęboki nocny granat jako główne tło */
