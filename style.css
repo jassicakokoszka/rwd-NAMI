@@ -13,8 +13,11 @@
     --color-overlay: rgba(48, 93, 122, 0.35);
     --color-card-border: rgba(164, 178, 187, 0.4);
     
-    --font-heading: 'Cormorant Garamond', Georgia, serif;
-    --font-body: 'Montserrat', sans-serif;
+  :root {
+    /* ... Twoje kolory ... */
+    --font-heading: 'Viga', sans-serif;
+    --font-body: 'Signika Negative', sans-serif;
+}
     
     --header-height: 72px;       /* Stała wysokość nagłówka */
     --container-max: 1200px;
