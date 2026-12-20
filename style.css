@@ -15,7 +15,6 @@
    
     --font-heading: 'Krona One', sans-serif;
     --font-body: 'Signika Negative', sans-serif;
-
     
     --header-height: 72px;       /* Stała wysokość nagłówka */
     --container-max: 1200px;
@@ -650,6 +649,14 @@ a {
     border-color: var(--color-mist);
 }
 
+.blog-card-image {
+    aspect-ratio: 4 / 3;
+    background-color: var(--color-img-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .blog-card-image,
 .post-cover {
     overflow: hidden;
@@ -666,7 +673,6 @@ a {
 
 .blog-card:hover .blog-card-image img {
     transform: scale(1.04);
-}
 }
 
 .blog-card-info {
