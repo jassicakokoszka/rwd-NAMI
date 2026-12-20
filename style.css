@@ -12,9 +12,7 @@
     --color-img-bg: #dbe4ea;
     --color-overlay: rgba(48, 93, 122, 0.35);
     --color-card-border: rgba(164, 178, 187, 0.4);
-    
-  :root {
-    /* ... Twoje kolory ... */
+   
     --font-heading: 'Viga', sans-serif;
     --font-body: 'Signika Negative', sans-serif;
 }
