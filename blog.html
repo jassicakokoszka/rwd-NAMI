@@ -69,8 +69,7 @@
             <div class="blog-grid">
                 <article class="blog-card">
                     <a href="blog1.html" class="blog-card-image">
-                    <img src="assets/blog1_glowne.jpg" alt="Muszla łodzika – geometria kolekcji NAMI" loading="lazy">
-</a>
+                        <img src="assets/blog1_glowne.jpg" alt="Muszla łodzika – geometria kolekcji NAMI" loading="lazy">
                     </a>
                     <div class="blog-card-info">
                         <p class="blog-meta">Inspiracje &bull; 4 min czytania</p>
@@ -81,7 +80,7 @@
                 </article>
                 <article class="blog-card">
                     <a href="blog2.html" class="blog-card-image">
-                        <div class="img-placeholder">Zdjęcie: blog2_główne (biżuteria na plażę)</div>
+                        <img src="assets/blog2_glowne.jpg" alt="Biżuteria na plażę: co zabrać, a co zostawić" loading="lazy">
                     </a>
                     <div class="blog-card-info">
                         <p class="blog-meta">Poradnik &bull; 4 min czytania</p>
@@ -92,7 +91,7 @@
                 </article>
                 <article class="blog-card">
                     <a href="blog3.html" class="blog-card-image">
-                        <div class="img-placeholder">Zdjęcie: blog3_główne (jedwabna chustka)</div>
+                        <img src="assets/blog3_glowne.jpg" alt="Trzy sposoby na jedwabną chustkę" loading="lazy">
                     </a>
                     <div class="blog-card-info">
                         <p class="blog-meta">Stylizacje &bull; 4 min czytania</p>
@@ -103,7 +102,7 @@
                 </article>
                 <article class="blog-card">
                     <a href="blog4.html" class="blog-card-image">
-                        <div class="img-placeholder">Zdjęcie: blog4_główne (perły słodkowodne)</div>
+                        <img src="assets/blog4_glowne.jpg" alt="Jak dbać o perły, żeby lśniły" loading="lazy">
                     </a>
                     <div class="blog-card-info">
                         <p class="blog-meta">Pielęgnacja &bull; 4 min czytania</p>
@@ -114,7 +113,7 @@
                 </article>
                 <article class="blog-card">
                     <a href="blog5.html" class="blog-card-image">
-                        <div class="img-placeholder">Zdjęcie: blog5_główne (pierścionki NAMI)</div>
+                        <img src="assets/blog5_glowne.jpg" alt="Jak dobrać rozmiar pierścionka" loading="lazy">
                     </a>
                     <div class="blog-card-info">
                         <p class="blog-meta">Poradnik &bull; 4 min czytania</p>
@@ -125,7 +124,7 @@
                 </article>
                 <article class="blog-card">
                     <a href="blog6.html" class="blog-card-image">
-                        <div class="img-placeholder">Zdjęcie: blog6_główne (naszyjniki warstwowe)</div>
+                        <img src="assets/blog6_glowne.jpg" alt="Warstwy na szyi: jak łączyć naszyjniki" loading="lazy">
                     </a>
                     <div class="blog-card-info">
                         <p class="blog-meta">Stylizacje &bull; 4 min czytania</p>
@@ -219,79 +218,4 @@
         collectionToggle.addEventListener('click', () => {
             const isExpanded = collectionToggle.getAttribute('aria-expanded') === 'true';
             collectionToggle.setAttribute('aria-expanded', String(!isExpanded));
-            collectionSubmenu.classList.toggle('is-open', !isExpanded);
-        });
-
-        /* --- OBSŁUGA FILTRÓW DOSTĘPNOŚCI --- */
-        const a11yToggle = document.getElementById('a11yToggle');
-        const a11yPanel = document.getElementById('a11yPanel');
-        const btnHighContrast = document.getElementById('btnHighContrast');
-        const btnGrayscale = document.getElementById('btnGrayscale');
-        const btnDarkMode = document.getElementById('btnDarkMode');
-        const btnA11yReset = document.getElementById('btnA11yReset');
-
-        const root = document.documentElement;
-        const STORAGE_KEY = 'nami_a11y_settings';
-        const filters = {
-            'high-contrast': btnHighContrast,
-            'grayscale': btnGrayscale,
-            'dark-mode': btnDarkMode
-        };
-
-        function applyState(state) {
-            Object.entries(filters).forEach(([className, button]) => {
-                const isActive = Boolean(state[className]);
-                root.classList.toggle(`a11y-${className}`, isActive);
-                button.setAttribute('aria-pressed', String(isActive));
-                button.querySelector('.a11y-state').textContent = isActive ? 'Wł.' : 'Wył.';
-            });
-        }
-
-        function getSavedState() {
-            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
-        }
-
-        function saveState(state) {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-        }
-
-        let currentState = getSavedState();
-        applyState(currentState);
-
-        a11yToggle.addEventListener('click', () => {
-            const isExpanded = a11yToggle.getAttribute('aria-expanded') === 'true';
-            a11yToggle.setAttribute('aria-expanded', String(!isExpanded));
-            a11yPanel.hidden = isExpanded;
-        });
-
-        Object.entries(filters).forEach(([className, button]) => {
-            button.addEventListener('click', () => {
-                currentState[className] = !currentState[className];
-                if (className === 'dark-mode' && currentState['dark-mode']) {
-                    currentState['high-contrast'] = false;
-                } else if (className === 'high-contrast' && currentState['high-contrast']) {
-                    currentState['dark-mode'] = false;
-                }
-                applyState(currentState);
-                saveState(currentState);
-            });
-        });
-
-        btnA11yReset.addEventListener('click', () => {
-            currentState = {};
-            applyState(currentState);
-            saveState(currentState);
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (sideDrawer.classList.contains('is-open')) closeMenu();
-                if (!a11yPanel.hidden) {
-                    a11yPanel.hidden = true;
-                    a11yToggle.setAttribute('aria-expanded', 'false');
-                }
-            }
-        });
-    </script>
-</body>
-</html>
+            collectionSubmenu.classList.toggle('is-open',
